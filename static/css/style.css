@@ -427,7 +427,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-top: 100px; /* <-- ВОТ ЭТА СТРОЧКА */
+    /* padding-top: 100px;  <-- УДАЛИ ЭТУ СТРОЧКУ */
     overflow: hidden;
     position: relative;
 }
@@ -829,5 +829,8 @@ header {
 
     .nav-link {
         font-size: 12px; /* Чуть уменьшаем текст меню */
+    }
+        .booking-page {
+        padding-top: 120px;
     }
 }
