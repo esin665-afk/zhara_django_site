@@ -4,17 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Сюда каждая страница сможет вставить свой Title -->
     <title>{% block title %}ЖАРА | Официальный сайт{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=12">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=14">
 </head>
 <body>
 
-    <!-- ШАПКА САЙТА С ЛОГОТИПОМ И САНТОЙ (теперь она на ВСЕХ страницах) -->
-    <header style="position: absolute; top: 0; left: 0; width: 100%; padding: 20px 5%; z-index: 100; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box;">
+    <!-- ШАПКА -->
+    <header style="position: absolute; top: 0; left: 0; width: 100%; padding: 20px 5%; z-index: 100; box-sizing: border-box;">
         <div class="logo" style="font-size: 2rem; font-weight: 900; color: #e63946; cursor: pointer;" onclick="window.location.href='/'">
             <span class="logo-santa-wrap">Ж<span class="santa-hat">🎅</span></span>АРА<span style="color:#fff;">.</span>
         </div>
+
         <nav class="main-nav">
             <a href="/" class="nav-link">Главная</a>
             <a href="/repertoire/" class="nav-link">Репертуар</a>

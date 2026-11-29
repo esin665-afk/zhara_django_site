@@ -772,3 +772,62 @@ body {
     50% { transform: translateY(-5px) rotate(-5deg); }
 }
 
+/* --- АДАПТИВНАЯ ШАПКА --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Разрешаем переносить элементы на новую строку, если не влезают */
+    gap: 15px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #e63946;
+}
+
+/* --- МОБИЛЬНАЯ ВЕРСИЯ (для экранов уже 768px) --- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column; /* Логотип и меню встают друг под другом */
+        padding: 15px 5% !important; /* Чуть уменьшаем отступы */
+        background: rgba(0, 0, 0, 0.8); /* Добавляем темный фон, чтобы текст читался поверх видео */
+        backdrop-filter: blur(5px); /* Легкое размытие фона */
+    }
+
+    .logo {
+        font-size: 1.5rem !important; /* Уменьшаем логотип */
+        width: 100%;
+        text-align: center; /* Центрируем логотип */
+    }
+
+    .santa-hat {
+        font-size: 22px !important; /* Уменьшаем Санту, чтобы не перекрывал буквы */
+        top: -10px !important;
+        right: -15px !important;
+    }
+
+    .main-nav {
+        justify-content: center; /* Центрируем меню под логотипом */
+        width: 100%;
+        gap: 15px;
+    }
+
+    .nav-link {
+        font-size: 12px; /* Чуть уменьшаем текст меню */
+    }
+}
