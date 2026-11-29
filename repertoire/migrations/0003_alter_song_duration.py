@@ -6,13 +6,15 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('repertoire', '0002_song_price'),
+        ("repertoire", "0002_song_price"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='song',
-            name='duration',
-            field=models.FloatField(help_text='Длительность в минутах', verbose_name='Длительность (мин)'),
+            model_name="song",
+            name="duration",
+            field=models.FloatField(
+                help_text="Длительность в минутах", verbose_name="Длительность (мин)"
+            ),
         ),
     ]

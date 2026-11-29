@@ -834,3 +834,10 @@ header {
         padding-top: 120px;
     }
 }
+
+/* Стиль для активного пункта меню */
+.nav-link.active {
+    color: #e63946; /* Красный цвет */
+    border-bottom: 2px solid #e63946; /* Красная полоска снизу */
+    padding-bottom: 3px;
+}

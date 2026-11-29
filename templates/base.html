@@ -15,11 +15,12 @@
             <span class="logo-santa-wrap">Ж<span class="santa-hat">🎅</span></span>АРА<span style="color:#fff;">.</span>
         </div>
 
-        <nav class="main-nav">
-            <a href="/" class="nav-link">Главная</a>
-            <a href="/repertoire/" class="nav-link">Репертуар</a>
-            <a href="/booking/" class="nav-link">Забронировать</a>
-            <a href="/contacts/" class="nav-link">Контакты</a>
+                <nav class="main-nav">
+            <!-- Используем {% url %} и {% if %} для подсветки активной страницы -->
+            <a href="{% url 'main:index' %}" class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">Главная</a>
+            <a href="{% url 'repertoire:list' %}" class="nav-link {% if request.resolver_match.url_name == 'list' %}active{% endif %}">Репертуар</a>
+            <a href="{% url 'main:booking' %}" class="nav-link {% if request.resolver_match.url_name == 'booking' %}active{% endif %}">Забронировать</a>
+            <a href="{% url 'main:contacts' %}" class="nav-link {% if request.resolver_match.url_name == 'contacts' %}active{% endif %}">Контакты</a>
         </nav>
     </header>
 

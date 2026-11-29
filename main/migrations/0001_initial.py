@@ -7,21 +7,28 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Song',
+            name="Song",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(max_length=255, verbose_name='Название')),
-                ('price', models.IntegerField(verbose_name='Цена')),
-                ('duration', models.FloatField(verbose_name='Длительность (мин)')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("title", models.CharField(max_length=255, verbose_name="Название")),
+                ("price", models.IntegerField(verbose_name="Цена")),
+                ("duration", models.FloatField(verbose_name="Длительность (мин)")),
             ],
             options={
-                'verbose_name': 'Песня',
-                'verbose_name_plural': 'Песни',
+                "verbose_name": "Песня",
+                "verbose_name_plural": "Песни",
             },
         ),
     ]

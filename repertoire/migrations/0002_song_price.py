@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('repertoire', '0001_initial'),
+        ("repertoire", "0001_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='song',
-            name='price',
-            field=models.IntegerField(default=3000, verbose_name='Цена, руб.'),
+            model_name="song",
+            name="price",
+            field=models.IntegerField(default=3000, verbose_name="Цена, руб."),
         ),
     ]
