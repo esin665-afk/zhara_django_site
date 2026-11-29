@@ -427,6 +427,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding-top: 100px; /* <-- ВОТ ЭТА СТРОЧКА */
     overflow: hidden;
     position: relative;
 }
@@ -803,10 +804,9 @@ header {
 /* --- МОБИЛЬНАЯ ВЕРСИЯ (для экранов уже 768px) --- */
 @media (max-width: 768px) {
     header {
-        flex-direction: column; /* Логотип и меню встают друг под другом */
-        padding: 15px 5% !important; /* Чуть уменьшаем отступы */
-        background: rgba(0, 0, 0, 0.8); /* Добавляем темный фон, чтобы текст читался поверх видео */
-        backdrop-filter: blur(5px); /* Легкое размытие фона */
+        flex-direction: column;
+        padding: 15px 5% !important;
+        /* Убрали черный фон, чтобы шапка сливалась с видео */
     }
 
     .logo {
