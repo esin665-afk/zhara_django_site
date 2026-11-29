@@ -1,28 +1,13 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Репертуар | ЖАРА</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body class="repertoire-page">
 
-    <div class="container">
+{% block title %}Репертуар | ЖАРА{% endblock %}
+
+{% block content %}
+    <!-- Добавили margin-top, чтобы шапка с Сантой не перекрывала заголовок -->
+    <div class="container" style="margin-top: 100px; padding-bottom: 50px;">
         <h1 class="repertoire-title">НАШ РЕПЕРТУАР</h1>
         <p class="repertoire-subtitle">Выберите песни для вашего идеального вечера</p>
-
-        <!-- КНОПКИ ФИЛЬТРАЦИИ ПО ЖАНРАМ -->
-        <div class="genre-filters">
-            <a href="{% url 'repertoire:list' %}" class="genre-btn {% if not current_genre %}active{% endif %}">Все жанры</a>
-            {% for genre in genres %}
-                <a href="{% url 'repertoire:list' %}?genre={{ genre.slug }}"
-                   class="genre-btn {% if current_genre == genre.slug %}active{% endif %}">
-                    {{ genre.name }}
-                </a>
-            {% endfor %}
-        </div>
 
         <div class="songs-grid">
             {% for song in songs %}
@@ -38,14 +23,8 @@
                 </div>
             </div>
             {% empty %}
-            <p style="color: #fff; text-align: center; width: 100%;">В этом жанре пока нет песен</p>
+            <p style="color: #fff; text-align: center; width: 100%;">Пока в репертуаре нет песен.</p>
             {% endfor %}
         </div>
-
-        <div style="text-align: center; margin-top: 60px; margin-bottom: 40px;">
-            <a href="/" class="btn">← Вернуться на главную</a>
-        </div>
     </div>
-
-</body>
-</html>
+{% endblock %}
