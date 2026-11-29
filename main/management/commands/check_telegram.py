@@ -26,7 +26,7 @@ class Command(BaseCommand):
             proxies = {
                 "http": "socks5h://127.0.0.1:40000",
                 "https": "socks5h://127.0.0.1:40000"
-            } if os.environ.get('USE_PROXY') else None
+            }
 
             response = requests.post(url, json={
                 "chat_id": chat_id,
