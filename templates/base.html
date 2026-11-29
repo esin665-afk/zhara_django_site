@@ -16,7 +16,7 @@
         </div>
 
                 <nav class="main-nav">
-            <!-- Используем {% url %} и {% if %} для подсветки активной страницы -->
+            <!-- Подсветка активной страницы в меню -->
             <a href="{% url 'main:index' %}" class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">Главная</a>
             <a href="{% url 'repertoire:list' %}" class="nav-link {% if request.resolver_match.url_name == 'list' %}active{% endif %}">Репертуар</a>
             <a href="{% url 'main:booking' %}" class="nav-link {% if request.resolver_match.url_name == 'booking' %}active{% endif %}">Забронировать</a>
