@@ -1,35 +1,15 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ЖАРА | Официальный сайт</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
-</head>
-<body>
 
-    <!-- ШАПКА САЙТА С ЛОГОТИПОМ И САНТОЙ -->
-    <header style="position: absolute; top: 0; left: 0; width: 100%; padding: 20px 5%; z-index: 100; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box;">
-    <div class="logo" style="font-size: 2rem; font-weight: 900; color: #e63946; cursor: pointer;" onclick="window.location.href='/'">
-        <span class="logo-santa-wrap">Ж<span class="santa-hat">🎅</span></span>АРА<span style="color:#fff;">.</span>
-    </div>
-    <nav class="main-nav">
-        <a href="/" class="nav-link">Главная</a>
-        <a href="/repertoire/" class="nav-link">Репертуар</a>
-        <a href="/booking/" class="nav-link">Забронировать</a>
-        <a href="/contacts/" class="nav-link">Контакты</a>
-    </nav>
-</header>
+{% block title %}Главная | ЖАРА{% endblock %}
 
+{% block content %}
     <!-- ГЛАВНЫЙ ЭКРАН С ВИДЕО -->
     <section class="hero" id="hero-section">
-        <!-- Фоновое видео -->
         <video class="bg-video" id="bg-video" autoplay loop muted playsinline webkit-playsinline preload="auto">
             <source src="{% static 'video/promo.mp4' %}" type="video/mp4">
         </video>
 
-        <!-- Текст поверх видео -->
         <div class="hero-content">
             <span class="subtitle">ЖИВАЯ МУЗЫКА · LIVE BAND</span>
             <h1>ЖИВАЯ МУЗЫКА<br>ДЛЯ ЖИВЫХ <span>ЭМОЦИЙ</span></h1>
@@ -45,26 +25,16 @@
         </div>
     </section>
 
-        <!-- СЕКЦИЯ О ГРУППЕ С ФОТО НА ФОНЕ -->
+    <!-- СЕКЦИЯ О ГРУППЕ С ФОТО НА ФОНЕ -->
     <section class="about-section" style="background-image: url('{% static 'images/about-bg.jpg' %}');">
         <div class="about-content">
             <h2>ЭТО НЕ ФОНОВАЯ<br>МУЗЫКА.<br>ЭТО <span>ЧАСТЬ<br>ВАШЕГО</span> СОБЫТИЯ.</h2>
-
             <p>«ЖАРА» — музыканты и вокалисты, которые выходят не просто сыграть программу, а стать частью вечера. Подбираем музыку под аудиторию, формат и настроение события. От первого танца до финального трека держим внимание зала и оставляем пространство для настоящих моментов.</p>
 
             <div class="stats">
-                <div class="stat-item">
-                    <h3>4</h3>
-                    <p>музыканта</p>
-                </div>
-                <div class="stat-item">
-                    <h3>100%</h3>
-                    <p>живой звук</p>
-                </div>
-                <div class="stat-item">
-                    <h3>∞</h3>
-                    <p>энергии</p>
-                </div>
+                <div class="stat-item"><h3>4</h3><p>музыканта</p></div>
+                <div class="stat-item"><h3>100%</h3><p>живой звук</p></div>
+                <div class="stat-item"><h3>∞</h3><p>энергии</p></div>
             </div>
         </div>
     </section>
@@ -72,9 +42,7 @@
     <!-- СЕКЦИЯ ВИДЕО -->
     <section class="video-section" id="video">
         <h2 class="section-title">ЛУЧШЕ ОДИН РАЗ УВИДЕТЬ.</h2>
-
-                <div class="video-grid">
-            <!-- Карточка 1: Промо -->
+        <div class="video-grid">
             <div class="video-card">
                 <img src="{% static 'images/promo-cover.jpg' %}" alt="Промо 2026">
                 <div class="video-overlay">
@@ -83,7 +51,6 @@
                 <div class="video-caption">Промо 2026</div>
             </div>
 
-            <!-- Карточка 2: Live концерт -->
             <div class="video-card">
                 <img src="{% static 'images/live-cover.jpg' %}" alt="Live концерт">
                 <div class="video-overlay">
@@ -94,39 +61,37 @@
         </div>
     </section>
 
-        <!-- Модальное окно для видео -->
-        <div id="videoModal" class="modal">
+    <!-- Модальное окно для видео -->
+    <div id="videoModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeVideo()">&times;</span>
-            <!-- Атрибут controls дает кнопки плеера, включая полноэкранный режим -->
             <video id="localVideoPlayer" controls playsinline>
                 <source src="" type="video/mp4" id="videoSource">
             </video>
         </div>
     </div>
+{% endblock %}
 
+{% block scripts %}
     <script>
-        // Функция для открытия ЛОКАЛЬНОГО видео
         function openLocalVideo(videoUrl) {
             const modal = document.getElementById('videoModal');
             const video = document.getElementById('localVideoPlayer');
             const source = document.getElementById('videoSource');
-
-            source.src = videoUrl; // Подставляем путь к файлу
-            video.load(); // Загружаем видео
+            source.src = videoUrl;
+            video.load();
             modal.style.display = 'block';
-            video.play(); // Запускаем
+            video.play();
         }
 
         function closeVideo() {
             const modal = document.getElementById('videoModal');
             const video = document.getElementById('localVideoPlayer');
-            video.pause(); // Останавливаем
-            video.currentTime = 0; // Сбрасываем на начало
+            video.pause();
+            video.currentTime = 0;
             modal.style.display = 'none';
         }
 
-        // Закрытие по клику вне окна
         window.onclick = function(event) {
             const modal = document.getElementById('videoModal');
             if (event.target == modal) {
@@ -134,6 +99,4 @@
             }
         }
     </script>
-
-</body>
-</html>
+{% endblock %}
