@@ -10,8 +10,14 @@
         <p class="repertoire-subtitle">Выберите песни для вашего идеального вечера</p>
 
         <div class="songs-grid">
-            {% for song in songs %}
-            <div class="song-card">
+                        {% for song in songs %}
+            <!-- В зависимости от жанра, добавляем карточке определенный CSS-класс -->
+            <div class="song-card
+                {% if song.genre.name == 'Рок' %}card-rock
+                {% elif song.genre.name == 'Поп' %}card-pop
+                {% elif song.genre.name == 'Ретро' %}card-retro
+                {% else %}card-default{% endif %}">
+
                 <div class="song-info">
                     <span class="song-genre">{{ song.genre.name }}</span>
                     <h3 class="song-title">{{ song.title }}</h3>
@@ -25,6 +31,3 @@
             {% empty %}
             <p style="color: #fff; text-align: center; width: 100%;">Пока в репертуаре нет песен.</p>
             {% endfor %}
-        </div>
-    </div>
-{% endblock %}

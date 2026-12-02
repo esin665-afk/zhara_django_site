@@ -841,3 +841,31 @@ header {
     border-bottom: 2px solid #e63946; /* Красная полоска снизу */
     padding-bottom: 3px;
 }
+
+/* --- ЦВЕТОВАЯ ИНДИКАЦИЯ ЖАНРОВ В РЕПЕРТУАРЕ --- */
+.song-card {
+    border-left: 4px solid #333; /* Цвет по умолчанию */
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.song-card.card-rock {
+    border-left-color: #e63946; /* Красный */
+}
+
+.song-card.card-pop {
+    border-left-color: #3b82f6; /* Синий */
+}
+
+.song-card.card-retro {
+    border-left-color: #eab308; /* Золотой */
+}
+
+.song-card.card-default {
+    border-left-color: #a855f7; /* Фиолетовый (для зарубежных) */
+}
+
+/* Эффект при наведении (чтобы свечение совпадало с цветом жанра) */
+.song-card.card-rock:hover { box-shadow: 0 10px 25px rgba(230, 57, 70, 0.2); }
+.song-card.card-pop:hover { box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2); }
+.song-card.card-retro:hover { box-shadow: 0 10px 25px rgba(234, 179, 8, 0.2); }
+.song-card.card-default:hover { box-shadow: 0 10px 25px rgba(168, 85, 247, 0.2); }
