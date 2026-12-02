@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /booking/
+
+Sitemap: https://zhara-band.ru/sitemap.xml
