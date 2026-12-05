@@ -38,20 +38,8 @@
 </head>
 <body>
 
-    <!-- ШАПКА -->
-    <header style="position: absolute; top: 0; left: 0; width: 100%; padding: 20px 5%; z-index: 100; box-sizing: border-box;">
-        <div class="logo" style="font-size: 2rem; font-weight: 900; color: #e63946; cursor: pointer;" onclick="window.location.href='/'">
-            <span class="logo-santa-wrap">Ж<span class="santa-hat">🎅</span></span>АРА<span style="color:#fff;">.</span>
-        </div>
-
-                <nav class="main-nav">
-            <!-- Подсветка активной страницы в меню -->
-            <a href="{% url 'main:index' %}" class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">Главная</a>
-            <a href="{% url 'repertoire:list' %}" class="nav-link {% if request.resolver_match.url_name == 'list' %}active{% endif %}">Репертуар</a>
-            <a href="{% url 'main:booking' %}" class="nav-link {% if request.resolver_match.url_name == 'booking' %}active{% endif %}">Забронировать</a>
-            <a href="{% url 'main:contacts' %}" class="nav-link {% if request.resolver_match.url_name == 'contacts' %}active{% endif %}">Контакты</a>
-        </nav>
-    </header>
+        <!-- Вставляем шапку с помощью тега include -->
+    {% include 'includes/header.html' %}
 
     <!-- ОСНОВНОЙ КОНТЕНТ (сюда страницы будут вставлять свои блоки) -->
     {% block content %}
