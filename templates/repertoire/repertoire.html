@@ -8,7 +8,10 @@
     <div class="container" style="margin-top: 200px; padding-bottom: 50px;">
         <h1 class="repertoire-title">НАШ РЕПЕРТУАР</h1>
         <p class="repertoire-subtitle">Выберите песни для вашего идеального вечера</p>
-
+        <!-- Выводим количество песен с помощью фильтра length -->
+        <p style="text-align: center; color: #e63946; font-weight: bold; margin-bottom: 30px;">
+            В нашем репертуаре {{ songs|length }} песен
+        </p>
         <div class="songs-grid">
                         {% for song in songs %}
             <!-- В зависимости от жанра, добавляем карточке определенный CSS-класс -->
@@ -19,9 +22,13 @@
                 {% else %}card-default{% endif %}">
 
                 <div class="song-info">
-                    <span class="song-genre">{{ song.genre.name }}</span>
+                    <!-- Фильтр upper делает текст заглавными буквами -->
+                    <span class="song-genre">{{ song.genre.name|upper }}</span>
                     <h3 class="song-title">{{ song.title }}</h3>
-                    <p class="song-artist">{{ song.artist }}</p>
+
+                    <!-- Фильтр default подставит "ЖАРА", если поле artist пустое -->
+                    <p class="song-artist">{{ song.artist|default:"ЖАРА" }}</p>
+
                     <p class="song-duration">⏱ {{ song.duration }} мин.</p>
                 </div>
                 <div class="song-price">
