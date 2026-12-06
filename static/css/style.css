@@ -423,34 +423,36 @@ body {
    СТРАНИЦА БРОНИРОВАНИЯ (BOOKING)
    ========================================= */
 .booking-page {
-    min-height: 100vh; /* Позволяем странице растягиваться вниз */
-    padding-top: 120px; /* Отступ, чтобы шапка не наезжала */
-    padding-bottom: 50px; /* Отступ до подвала */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* padding-top: 100px;  <-- УДАЛИ ЭТУ СТРОЧКУ */
+    overflow: hidden;
     position: relative;
 }
 
-/* Фон делаем фиксированным, чтобы он не обрезался при скролле */
+/* Фоновое изображение с затемнением */
 .booking-bg {
-    position: fixed;
+    position: absolute;
     top: 0; left: 0; width: 100%; height: 100%;
+    /* Уменьшили затемнение с 0.7/0.9 до 0.4/0.5 */
     background: linear-gradient(rgba(10,10,10,0.4), rgba(10,10,10,0.5)), url('../images/live-cover.jpg') center/cover no-repeat;
     z-index: -1;
 }
 
 /* Карточка формы (эффект стекла) */
 .booking-container {
-    background: rgba(20, 20, 20, 0.4);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    padding: 50px 40px;
+    background: rgba(20, 20, 20, 0.3); /* Было 0.4, стало 0.3 */
+    backdrop-filter: blur(6px); /* Уменьшили размытие, чтобы фото угадывалось */
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Сделали рамку чуть ярче */
+    padding: 40px 30px; /* Чуть уменьшили отступы, чтобы всё влезло */
     border-radius: 15px;
     width: 100%;
     max-width: 500px;
-    margin: 0 auto; /* ЭТА СТРОЧКА ЦЕНТРИРУЕТ ФОРМУ */
-    position: relative;
-    z-index: 10;
     box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    animation: slideUp 0.8s ease-out forwards;
 }
 
 .booking-title {
@@ -516,14 +518,13 @@ body {
 
 /* Адаптация под мобильные */
 @media (max-width: 768px) {
-    .booking-page {
-        padding-top: 150px; /* Чуть больше, так как меню на телефоне выше */
-        padding-bottom: 30px;
-    }
     .booking-container {
         padding: 30px 20px;
-        margin: 0 15px;
-        width: calc(100% - 30px); /* Чтобы не прилипало к краям экрана */
+        margin: 20px;
+        width: calc(100% - 40px);
+    }
+    .booking-title {
+        font-size: 1.5rem;
     }
 }
 
