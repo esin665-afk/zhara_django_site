@@ -3,6 +3,9 @@ import requests
 from django.shortcuts import render
 from django.views.generic import ListView, DetailView
 from .models import BotOrder, Song, Event # <-- добавили Event
+from django.urls import reverse_lazy
+from django.views.generic.edit import CreateView
+from .forms import BookingForm
 
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
@@ -19,49 +22,48 @@ def contacts(request):
     return render(request, "main/contacts.html")
 
 
-def booking(request):
-    if request.method != "POST":
-        return render(request, "main/booking.html")
+class BookingCreateView(CreateView):
+    """Форма бронирования на основе CreateView."""
+    model = BotOrder
+    form_class = BookingForm
+    template_name = 'main/booking.html'
+    # Куда перенаправить после успешной отправки (страница success.html)
+    success_url = reverse_lazy('main:success')
 
-    name = request.POST.get("name", "").strip()
-    phone = request.POST.get("phone", "").strip()
-    event_date = request.POST.get("event_date", "").strip()
+    def form_valid(self, form):
+        # 1. Django сам сохраняет заявку в базу данных
+        response = super().form_valid(form)
 
-    if not name or not phone:
-        return render(request, "main/booking.html", {"error": "Укажите имя и телефон"})
+        # 2. Достаем очищенные данные из формы
+        name = form.cleaned_data['name']
+        phone = form.cleaned_data['phone']
+        event_date = form.cleaned_data['event_date']
 
-    BotOrder.objects.create(
-        name=name,
-        phone=phone,
-        event_date=event_date,
-        status="Новый",
-    )
-
-    text = (
-        f"🔥 Новая заявка с сайта!\n\n"
-        f"👤 Имя: {name}\n"
-        f"📞 Телефон: {phone}\n"
-        f"📅 Дата: {event_date}"
-    )
-
-    try:
-        response = requests.post(
-            f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
-            json={"chat_id": TELEGRAM_CHAT_ID, "text": text, "parse_mode": "HTML"},
-            proxies={
-                "http": "socks5h://127.0.0.1:40000",
-                "https": "socks5h://127.0.0.1:40000",
-            },
-            timeout=10,
+        # 3. Отправляем в Telegram
+        text = (
+            f"🔥 Новая заявка с сайта!\n\n"
+            f"👤 Имя: {name}\n"
+            f"📞 Телефон: {phone}\n"
+            f"📅 Дата: {event_date}"
         )
-        if not response.ok:
-            print(f"Telegram ответил ошибкой: {response.status_code} {response.text}")
-        else:
-            print("Уведомление отправлено")
-    except Exception as e:
-        print(f"Ошибка Telegram: {e}")
 
-    return render(request, "main/success.html")
+        try:
+            response_tg = requests.post(
+                f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
+                json={"chat_id": TELEGRAM_CHAT_ID, "text": text, "parse_mode": "HTML"},
+                proxies={
+                    "http": "socks5h://127.0.0.1:40000",
+                    "https": "socks5h://127.0.0.1:40000",
+                },
+                timeout=10,
+            )
+            if not response_tg.ok:
+                print(f"Telegram ответил ошибкой: {response_tg.status_code} {response_tg.text}")
+        except Exception as e:
+            print(f"Ошибка Telegram: {e}")
+
+        # 4. Возвращаем ответ (Django перенаправит на success_url)
+        return response
 
 
 # --- НОВАЯ ФУНКЦИЯ ДЛЯ РЕПЕРТУАРА ---
