@@ -1,15 +1,37 @@
-<form method="post" class="booking-form">
-    {% csrf_token %}
-    
-    {% for field in form %}
-        <div class="form-group">
-            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-            {{ field }}
-            {% if field.errors %}
-                <span style="color: red; font-size: 12px;">{{ field.errors.0 }}</span>
-            {% endif %}
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Забронировать дату | ЖАРА{% endblock %}
+
+{% block body_class %}booking-page{% endblock %}
+
+{% block content %}
+    <!-- Фоновая картинка -->
+    <div class="booking-bg"></div>
+
+    <!-- Стеклянная карточка по центру -->
+    <div class="booking-container">
+        <h1 class="booking-title">Забронировать выступление</h1>
+        
+        <!-- ТВОЯ ФОРМА -->
+        <form method="post" class="booking-form">
+            {% csrf_token %}
+            
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <span style="color: #ff4d4d; font-size: 12px; margin-top: 5px; display: block;">{{ field.errors.0 }}</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            
+            <button type="submit" class="btn btn-submit">Отправить заявку</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/" style="color: #aaa; text-decoration: none; font-size: 14px;">← Вернуться на главную</a>
         </div>
-    {% endfor %}
-    
-    <button type="submit" class="btn btn-submit">Отправить заявку</button>
-</form>
+    </div>
+{% endblock %}
