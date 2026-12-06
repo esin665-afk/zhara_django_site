@@ -36,7 +36,7 @@
 }
 </script>
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
         <!-- Вставляем шапку с помощью тега include -->
     {% include 'includes/header.html' %}
