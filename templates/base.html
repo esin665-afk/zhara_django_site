@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}ЖАРА | Официальный сайт{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=16">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=17">
         <!-- Open Graph для красивых превью в соцсетях -->
     <meta property="og:title" content="🔥 ЖАРА — Кавер-группа на свадьбы и корпоративы">
     <meta property="og:description" content="Живая музыка для живых эмоций! Мощный сет, свой звук и свет. Забронируйте дату в Рязани.">
@@ -35,6 +35,13 @@
   ]
 }
 </script>
+    <style>
+    /* Если на странице есть класс booking-page, делаем шапку обычной */
+    body.booking-page header {
+        position: relative !important;
+        background-color: #0a0a0a;
+    }
+    </style>
 </head>
 <body class="{% block body_class %}{% endblock %}">
 

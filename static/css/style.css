@@ -423,9 +423,12 @@ body {
    СТРАНИЦА БРОНИРОВАНИЯ (BOOKING)
    ========================================= */
 .booking-page {
-    /* Убираем min-height: 100vh, чтобы страница могла скроллиться свободно */
-    padding-top: 150px; /* Отступ сверху для шапки */
-    padding-bottom: 50px; /* Отступ снизу для подвала */
+    /* Убираем жесткую высоту в 100vh, чтобы страница тянулась по контенту */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* Выстраиваем элементы в колонку (шапка, форма, подвал) */
+    padding-top: 20px;
+    padding-bottom: 20px;
     position: relative;
     overflow-x: hidden;
 }
@@ -452,7 +455,7 @@ body {
     animation: slideUp 0.8s ease-out forwards;
 
     /* ВОТ ЭТИ ДВЕ СТРОЧКИ ЦЕНТРИРУЮТ ФОРМУ */
-    margin: 0 auto;
+    margin: 40px auto; /* 40px сверху и снизу, auto по бокам (центрирование) */
     position: relative;
     z-index: 10;
 }
