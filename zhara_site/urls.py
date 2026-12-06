@@ -14,7 +14,10 @@ urlpatterns = [
     path('', include('main.urls', namespace='main')),
     path('repertoire/', include('repertoire.urls')),
 
-    # Добавляем маршруты для SEO
+    # ВОТ ЭТА СТРОЧКА ДЛЯ ЯНДЕКСА:
+    path('yandex_3595ed46261dfb08.html',
+         TemplateView.as_view(template_name='yandex_3595ed46261dfb08.html', content_type='text/html')),
+
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
     path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type='text/plain')),
 ]
