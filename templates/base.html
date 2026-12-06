@@ -36,9 +36,9 @@
 }
 </script>
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
-        <!-- Вставляем шапку с помощью тега include -->
+    <!-- Вставляем шапку с помощью тега include -->
     {% include 'includes/header.html' %}
 
     <!-- ОСНОВНОЙ КОНТЕНТ (сюда страницы будут вставлять свои блоки) -->
@@ -48,6 +48,7 @@
     <!-- МЕСТО ДЛЯ СКРИПТОВ (чтобы видео работало только на главной) -->
     {% block scripts %}
     {% endblock %}
+
     <!-- Вставляем подвал с помощью тега include -->
     {% include 'includes/footer.html' %}
 
