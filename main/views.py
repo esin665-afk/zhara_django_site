@@ -1,7 +1,9 @@
 import os
 import requests
 from django.shortcuts import render
-from .models import BotOrder, Song  # <-- ДОБАВИЛИ Song
+from django.views.generic import ListView, DetailView
+from .models import BotOrder, Song, Event # <-- добавили Event
+
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
@@ -67,3 +69,18 @@ def repertoire(request):
     """Страница с репертуаром группы."""
     songs = Song.objects.all()  # Достаем все песни из базы
     return render(request, "main/repertoire.html", {"songs": songs})
+
+
+class EventListView(ListView):
+    """Страница со списком всех концертов (Афиша)."""
+    model = Event
+    template_name = 'main/afisha.html' # Шаблон, который мы создадим
+    context_object_name = 'events' # Под каким именем список попадет в шаблон
+    queryset = Event.objects.filter(is_published=True) # Показываем только опубликованные
+
+
+class EventDetailView(DetailView):
+    """Детальная страница конкретного концерта."""
+    model = Event
+    template_name = 'main/event_detail.html'
+    context_object_name = 'event'

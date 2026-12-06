@@ -94,3 +94,20 @@ class OrderSong(models.Model):
 
     def __str__(self):
         return f'{self.order_id} — {self.song.title if self.song else "—"}'
+
+
+class Event(models.Model):
+    """Модель для афиши концертов."""
+    title = models.CharField(max_length=200, verbose_name="Название события")
+    date = models.DateTimeField(verbose_name="Дата и время")
+    location = models.CharField(max_length=200, verbose_name="Место проведения")
+    description = models.TextField(blank=True, null=True, verbose_name="Описание")
+    is_published = models.BooleanField(default=True, verbose_name="Опубликовано")
+
+    def __str__(self):
+        return f"{self.title} — {self.date.strftime('%d.%m.%Y')}"
+
+    class Meta:
+        verbose_name = "Событие"
+        verbose_name_plural = "События"
+        ordering = ['date'] # Сортировка по дате (ближайшие сверху)

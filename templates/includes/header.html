@@ -5,6 +5,8 @@
     <nav class="main-nav">
         <a href="{% url 'main:index' %}" class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">Главная</a>
         <a href="{% url 'repertoire:list' %}" class="nav-link {% if request.resolver_match.url_name == 'list' %}active{% endif %}">Репертуар</a>
+            <!-- ВОТ НОВАЯ ССЫЛКА НА АФИШУ -->
+        <a href="{% url 'main:afisha' %}" class="nav-link {% if request.resolver_match.url_name == 'afisha' or request.resolver_match.url_name == 'event_detail' %}active{% endif %}">Афиша</a>
         <a href="{% url 'main:booking' %}" class="nav-link {% if request.resolver_match.url_name == 'booking' %}active{% endif %}">Забронировать</a>
         <a href="{% url 'main:contacts' %}" class="nav-link {% if request.resolver_match.url_name == 'contacts' %}active{% endif %}">Контакты</a>
     </nav>

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import BotOrder, BotUser, Song, OrderSong
+from .models import BotOrder, BotUser, Song, OrderSong, Event
 
 
 @admin.register(Song)
@@ -64,3 +64,10 @@ class BotUserAdmin(admin.ModelAdmin):
         "created_at",
     )
     search_fields = ("telegram_id", "first_name", "username", "phone")
+
+
+@admin.register(Event)
+class EventAdmin(admin.ModelAdmin):
+    list_display = ('title', 'date', 'location', 'is_published')
+    list_filter = ('is_published', 'date')
+    search_fields = ('title', 'location')
