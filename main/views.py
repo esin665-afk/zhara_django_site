@@ -65,19 +65,21 @@ def booking(request):
 
 
 # --- НОВАЯ ФУНКЦИЯ ДЛЯ РЕПЕРТУАРА ---
-def repertoire(request):
+class SongListView(ListView):
     """Страница с репертуаром группы."""
-    songs = Song.objects.all()  # Достаем все песни из базы
-    return render(request, "main/repertoire.html", {"songs": songs})
-
+    model = Song
+    # Укажи тот путь, где реально лежит файл.
+    # Если он в templates/repertoire/ — пиши 'repertoire/repertoire.html'
+    # Если в templates/main/ — пиши 'main/repertoire.html'
+    template_name = 'repertoire/repertoire.html'
+    context_object_name = 'songs'
 
 class EventListView(ListView):
-    """Страница со списком всех концертов (Афиша)."""
     model = Event
-    template_name = 'main/afisha.html' # Шаблон, который мы создадим
-    context_object_name = 'events' # Под каким именем список попадет в шаблон
-    queryset = Event.objects.filter(is_published=True) # Показываем только опубликованные
-
+    template_name = 'main/afisha.html'
+    context_object_name = 'events'
+    queryset = Event.objects.filter(is_published=True)
+    paginate_by = 4 # <-- ВОТ ЭТА МАГИЯ
 
 class EventDetailView(DetailView):
     """Детальная страница конкретного концерта."""
