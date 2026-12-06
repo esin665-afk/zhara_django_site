@@ -9,14 +9,13 @@
     <!-- Фоновая картинка -->
     <div class="booking-bg"></div>
 
-    <!-- Стеклянная карточка по центру -->
+    <!-- Карточка формы -->
     <div class="booking-container">
         <h1 class="booking-title">Забронировать выступление</h1>
-        
-        <!-- ТВОЯ ФОРМА -->
+
         <form method="post" class="booking-form">
             {% csrf_token %}
-            
+
             {% for field in form %}
                 <div class="form-group">
                     <label for="{{ field.id_for_label }}">{{ field.label }}</label>
@@ -26,10 +25,10 @@
                     {% endif %}
                 </div>
             {% endfor %}
-            
+
             <button type="submit" class="btn btn-submit">Отправить заявку</button>
         </form>
-        
+
         <div style="text-align: center; margin-top: 20px;">
             <a href="/" style="color: #aaa; text-decoration: none; font-size: 14px;">← Вернуться на главную</a>
         </div>

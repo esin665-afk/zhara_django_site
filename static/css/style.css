@@ -423,19 +423,15 @@ body {
    СТРАНИЦА БРОНИРОВАНИЯ (BOOKING)
    ========================================= */
 .booking-page {
-    /* Убираем жесткую высоту в 100vh, чтобы страница тянулась по контенту */
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column; /* Выстраиваем элементы в колонку (шапка, форма, подвал) */
-    padding-top: 20px;
-    padding-bottom: 20px;
+    min-height: 100vh; /* Позволяем странице растягиваться вниз */
+    padding-top: 120px; /* Отступ, чтобы шапка не наезжала */
+    padding-bottom: 50px; /* Отступ до подвала */
     position: relative;
-    overflow-x: hidden;
 }
 
-/* Фоновое изображение с затемнением */
+/* Фон делаем фиксированным, чтобы он не обрезался при скролле */
 .booking-bg {
-    position: fixed; /* Фиксируем фон, чтобы он не уезжал при скролле */
+    position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
     background: linear-gradient(rgba(10,10,10,0.4), rgba(10,10,10,0.5)), url('../images/live-cover.jpg') center/cover no-repeat;
     z-index: -1;
@@ -443,21 +439,18 @@ body {
 
 /* Карточка формы (эффект стекла) */
 .booking-container {
-    background: rgba(20, 20, 20, 0.3);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 40px 30px;
+    background: rgba(20, 20, 20, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 50px 40px;
     border-radius: 15px;
     width: 100%;
     max-width: 500px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-    animation: slideUp 0.8s ease-out forwards;
-
-    /* ВОТ ЭТИ ДВЕ СТРОЧКИ ЦЕНТРИРУЮТ ФОРМУ */
-    margin: 40px auto; /* 40px сверху и снизу, auto по бокам (центрирование) */
+    margin: 0 auto; /* ЭТА СТРОЧКА ЦЕНТРИРУЕТ ФОРМУ */
     position: relative;
     z-index: 10;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
 }
 
 .booking-title {
@@ -523,13 +516,14 @@ body {
 
 /* Адаптация под мобильные */
 @media (max-width: 768px) {
+    .booking-page {
+        padding-top: 150px; /* Чуть больше, так как меню на телефоне выше */
+        padding-bottom: 30px;
+    }
     .booking-container {
         padding: 30px 20px;
-        margin: 0 auto; /* <-- ИСПРАВИЛИ ТУТ */
-        width: calc(100% - 40px);
-    }
-    .booking-title {
-        font-size: 1.5rem;
+        margin: 0 15px;
+        width: calc(100% - 30px); /* Чтобы не прилипало к краям экрана */
     }
 }
 
