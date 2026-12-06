@@ -875,3 +875,55 @@ header {
 .song-card.card-pop:hover { box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2); }
 .song-card.card-retro:hover { box-shadow: 0 10px 25px rgba(234, 179, 8, 0.2); }
 .song-card.card-default:hover { box-shadow: 0 10px 25px rgba(168, 85, 247, 0.2); }
+
+/* --- SEO СЕКЦИЯ (FAQ + ТЕКСТ) --- */
+.seo-section {
+    padding: 100px 5%;
+    background: #0a0a0a;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.faq-item {
+    background: #151515;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 4px solid #e63946;
+}
+
+.faq-item h3 {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.faq-item p {
+    font-size: 0.95rem;
+    color: #aaa;
+    line-height: 1.5;
+}
+
+.seo-text {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* Адаптив для телефонов */
+@media (max-width: 768px) {
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+    .seo-section {
+        padding: 60px 5%;
+    }
+}
