@@ -1,10 +1,9 @@
 from django.contrib import admin
 from django.urls import path, include
+from django.views.generic import TemplateView  # <-- Обязательно добавь
 from django.contrib.sitemaps.views import sitemap
-from django.views.generic import TemplateView
 from main.sitemaps import StaticViewSitemap
 
-# Создаем словарь с картами сайта
 sitemaps = {
     'static': StaticViewSitemap,
 }
@@ -14,7 +13,7 @@ urlpatterns = [
     path('', include('main.urls', namespace='main')),
     path('repertoire/', include('repertoire.urls')),
 
-    # ВОТ ЭТА СТРОЧКА ДЛЯ ЯНДЕКСА:
+    # ВОТ СТРОЧКА ДЛЯ ЯНДЕКСА:
     path('yandex_3595ed46261dfb08.html',
          TemplateView.as_view(template_name='yandex_3595ed46261dfb08.html', content_type='text/html')),
 
