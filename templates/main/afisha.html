@@ -6,7 +6,13 @@
 {% block content %}
     <div class="container" style="margin-top: 150px; padding-bottom: 50px; min-height: 80vh;">
         <h1 class="repertoire-title">АФИША ВЫСТУПЛЕНИЙ</h1>
-        <p class="repertoire-subtitle">Приходите послушать нас вживую!</p>
+                <p class="repertoire-subtitle">
+            {% if total_events > 0 %}
+                Ближайшие выступления: {{ total_events }}. Приходите послушать нас вживую!
+            {% else %}
+                Скоро мы анонсируем новые даты. Следите за обновлениями!
+            {% endif %}
+        </p>
 
         <div class="songs-grid" style="margin-top: 40px;">
             {% for event in events %}

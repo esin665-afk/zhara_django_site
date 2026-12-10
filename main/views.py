@@ -73,11 +73,18 @@ class EventListView(ListView):
     paginate_by = 4
 
     def get_queryset(self):
-        # Показываем только опубликованные события, дата которых еще не прошла
         return Event.objects.filter(
             is_published=True,
             date__gte=timezone.now()
         ).order_by('date')
+
+    # --- ВОТ ЭТОТ НОВЫЙ МЕТОД ---
+    def get_context_data(self, **kwargs):
+        # Получаем стандартный контекст (со списком events)
+        context = super().get_context_data(**kwargs)
+        # Добавляем в контекст количество найденных концертов
+        context['total_events'] = self.get_queryset().count()
+        return context
 
 
 class EventDetailView(DetailView):
