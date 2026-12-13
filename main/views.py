@@ -1,13 +1,19 @@
 import os
+import logging
+
 import requests
+from django.conf import settings
+from django.core.mail import send_mail
 from django.shortcuts import render
-from django.views.generic import ListView, DetailView, CreateView, TemplateView
 from django.urls import reverse_lazy
-from django.utils import timezone  # <-- ПРАВИЛЬНЫЙ ИМПОРТ
+from django.utils import timezone
+from django.views.generic import ListView, DetailView, CreateView
+
 from .models import BotOrder, Song, Event
 from .forms import BookingForm
-from django.core.mail import send_mail
 
+
+logger = logging.getLogger(__name__)
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
@@ -37,43 +43,54 @@ class BookingCreateView(CreateView):
         name = form.cleaned_data['name']
         phone = form.cleaned_data['phone']
         event_date = form.cleaned_data['event_date']
-        email = form.cleaned_data.get('email')  # <-- Берем email из формы
+        email = form.cleaned_data.get('email')
 
         # 1. Отправляем в Telegram
         text = f"🔥 Новая заявка!\n👤 {name}\n📞 {phone}\n📅 {event_date}\n📧 {email}"
 
-        # Проверяем, нужно ли использовать прокси (только на сервере)
         proxies = None
         if os.environ.get('USE_PROXY') == 'True':
             proxies = {
                 "http": "socks5h://127.0.0.1:40000",
-                "https": "socks5h://127.0.0.1:40000"
+                "https": "socks5h://127.0.0.1:40000",
             }
 
         try:
-            requests.post(
+            resp = requests.post(
                 f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
                 json={"chat_id": TELEGRAM_CHAT_ID, "text": text, "parse_mode": "HTML"},
-                proxies=proxies,  # <-- ТЕПЕРЬ ИСПОЛЬЗУЕТСЯ ПЕРЕМЕННАЯ
+                proxies=proxies,
                 timeout=10,
             )
-        except Exception as e:
-            print(f"Ошибка Telegram: {e}")
+            if not resp.ok:
+                logger.error(
+                    "Telegram ответил %s: %s", resp.status_code, resp.text
+                )
+            else:
+                logger.info("Заявка отправлена в Telegram")
+        except Exception:
+            logger.exception("Ошибка Telegram")
 
-        # 2. ОТПРАВЛЯЕМ ПИСЬМО КЛИЕНТУ (НОВЫЙ КОД)
+        # 2. Отправляем письмо клиенту
         if email:
+            logger.info("Пробую отправить письмо на %s", email)
             try:
                 send_mail(
                     subject='Спасибо за заявку!',
-                    message=f'Здравствуйте, {name}!\n\nМы получили вашу заявку на {event_date}. Менеджер свяжется с вами в ближайшее время.',
-                    from_email=None,
+                    message=(
+                        f'Здравствуйте, {name}!\n\n'
+                        f'Мы получили вашу заявку на {event_date}. '
+                        f'Менеджер свяжется с вами в ближайшее время.'
+                    ),
+                    from_email=settings.DEFAULT_FROM_EMAIL,
                     recipient_list=[email],
                     fail_silently=False,
                 )
-                print("Письмо успешно отправлено!")
-            except Exception as e:
-                # Если почта недоступна, мы просто пишем ошибку, но не роняем сайт
-                print(f"Ошибка отправки email: {e}")
+                logger.info("Письмо успешно отправлено на %s", email)
+            except Exception:
+                logger.exception("Ошибка отправки email на %s", email)
+        else:
+            logger.warning("Email не указан в форме — письмо не отправляем")
 
         return response
 
@@ -87,7 +104,6 @@ class SongListView(ListView):
 
 
 # --- АФИША (CBV) ---
-# Оставили только ОДИН класс с правильной фильтрацией
 class EventListView(ListView):
     model = Event
     template_name = 'main/afisha.html'
@@ -97,14 +113,11 @@ class EventListView(ListView):
     def get_queryset(self):
         return Event.objects.filter(
             is_published=True,
-            date__gte=timezone.now()
+            date__gte=timezone.now(),
         ).order_by('date')
 
-    # --- ВОТ ЭТОТ НОВЫЙ МЕТОД ---
     def get_context_data(self, **kwargs):
-        # Получаем стандартный контекст (со списком events)
         context = super().get_context_data(**kwargs)
-        # Добавляем в контекст количество найденных концертов
         context['total_events'] = self.get_queryset().count()
         return context
 
