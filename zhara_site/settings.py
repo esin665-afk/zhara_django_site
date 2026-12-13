@@ -130,17 +130,17 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
         'OPTIONS': {
-            'host': 'smtp.yandex.ru',
-            'port': 587,             # <-- ИЗМЕНИЛИ ПОРТ
-            'use_tls': True,         # <-- ВКЛЮЧИЛИ TLS (вместо SSL)
-            'use_ssl': False,        # <-- ВЫКЛЮЧИЛИ SSL
-            'username': os.environ.get('EMAIL_HOST_USER', 'zhara-band@mail.ru'),
-            'password': os.environ.get('EMAIL_HOST_PASSWORD'),
-            'timeout': 10,           # <-- ДОБАВИЛИ ТАЙМАУТ (10 секунд), чтобы сервер не висел вечно
+            'host': 'smtp.mail.ru',
+            'port': 465,
+            'use_ssl': True,
+            'use_tls': False,
+            'username': 'zhara-band@mail.ru',
+            'password': os.environ.get('EMAIL_HOST_PASSWORD'),  # пароль в .env
+            'timeout': 10,
         },
     },
 }
 
-DEFAULT_FROM_EMAIL = os.environ.get('EMAIL_HOST_USER', 'Vasiliiesin@yandex.ru')
+DEFAULT_FROM_EMAIL = 'zhara-band@mail.ru'   # <-- важно: отправитель должен совпадать с username
 
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
