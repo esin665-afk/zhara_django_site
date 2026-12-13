@@ -134,7 +134,7 @@ MAILERS = {
             'port': 587,             # <-- ИЗМЕНИЛИ ПОРТ
             'use_tls': True,         # <-- ВКЛЮЧИЛИ TLS (вместо SSL)
             'use_ssl': False,        # <-- ВЫКЛЮЧИЛИ SSL
-            'username': os.environ.get('EMAIL_HOST_USER', 'Vasiliiesin@yandex.ru'),
+            'username': os.environ.get('EMAIL_HOST_USER', 'zhara-band@mail.ru'),
             'password': os.environ.get('EMAIL_HOST_PASSWORD'),
             'timeout': 10,           # <-- ДОБАВИЛИ ТАЙМАУТ (10 секунд), чтобы сервер не висел вечно
         },
