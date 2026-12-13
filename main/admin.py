@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import BotOrder, BotUser, Song, OrderSong, Event
+from .models import BotOrder, BotUser, Song, OrderSong, Event, ContactMessage
 
 
 @admin.register(Song)
@@ -72,3 +72,10 @@ class EventAdmin(admin.ModelAdmin):
     list_display = ('title', 'date', 'location', 'is_published')
     list_filter = ('is_published', 'date')
     search_fields = ('title', 'location')
+
+
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = ('name', 'email', 'created_at')
+    search_fields = ('name', 'email', 'message')
+    readonly_fields = ('created_at',)

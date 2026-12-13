@@ -6,7 +6,7 @@ app_name = 'main'
 
 urlpatterns = [
     path('', views.index, name='index'),
-    path('contacts/', views.contacts, name='contacts'),
+    path('contacts/', views.ContactsView.as_view(), name='contacts'),
     path('repertoire/', views.SongListView.as_view(), name='repertoire'),
 
     # ВОТ ЗДЕСЬ ИЗМЕНЕНИЯ:

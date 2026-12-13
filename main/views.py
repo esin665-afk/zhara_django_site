@@ -9,8 +9,10 @@ from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.generic import ListView, DetailView, CreateView
 
-from .models import BotOrder, Song, Event
-from .forms import BookingForm
+from .models import BotOrder, Song, Event, ContactMessage
+from .forms import BookingForm, ContactForm
+from django.views.generic.edit import CreateView
+
 
 
 logger = logging.getLogger(__name__)
@@ -24,9 +26,11 @@ def index(request):
     return render(request, "main/index.html")
 
 
-def contacts(request):
-    """Страница с контактами."""
-    return render(request, "main/contacts.html")
+class ContactsView(CreateView):
+    model = ContactMessage
+    form_class = ContactForm
+    template_name = 'main/contacts.html'
+    success_url = reverse_lazy('main:contacts')
 
 
 # --- БРОНИРОВАНИЕ (CBV) ---

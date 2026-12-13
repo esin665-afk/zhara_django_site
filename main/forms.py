@@ -2,7 +2,7 @@ import re
 from datetime import date, datetime
 from django import forms
 from django.core.exceptions import ValidationError
-from .models import BotOrder
+from .models import BotOrder, ContactMessage
 
 
 class BookingForm(forms.ModelForm):
@@ -70,3 +70,14 @@ class BookingForm(forms.ModelForm):
             if event_date and event_date > date(2030, 12, 31):
                 raise ValidationError('Дата не может быть позднее 31.12.2030.')
         return cleaned_data
+
+
+class ContactForm(forms.ModelForm):
+    class Meta:
+        model = ContactMessage
+        fields = ['name', 'email', 'message']
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ваше имя'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'example@mail.ru'}),
+            'message': forms.Textarea(attrs={'class': 'form-control', 'rows': 5, 'placeholder': 'Ваше сообщение...'}),
+        }
