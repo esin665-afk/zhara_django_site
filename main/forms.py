@@ -11,7 +11,10 @@ class BookingForm(forms.ModelForm):
         fields = ['name', 'phone', 'email', 'event_date']
         widgets = {
             'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Иван Иванов'}),
-            'phone': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '+7 (999) 000-00-00'}),
+            'phone': forms.TextInput(attrs={
+    'class': 'form-control',
+    'placeholder': '8 (999) 000-00-00'
+}),
             'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'example@mail.ru'}),
             'event_date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
         }
@@ -22,9 +25,22 @@ class BookingForm(forms.ModelForm):
         if phone:
             # Убираем пробелы, дефисы, скобки
             cleaned = re.sub(r'[\s\-\(\)]', '', phone)
-            if not re.match(r'^\+7\d{10}$', cleaned):
-                raise ValidationError('Введите номер в формате +7XXXXXXXXXX (10 цифр после +7)')
-        return phone
+
+            # Если номер начинается с 8 – заменяем на +7
+            if cleaned.startswith('8') and len(cleaned) == 11 and cleaned[1:].isdigit():
+                cleaned = '+7' + cleaned[1:]
+            # Если это просто 10 цифр – добавляем +7
+            elif len(cleaned) == 10 and cleaned.isdigit():
+                cleaned = '+7' + cleaned
+            # Если это уже +7 и 11 цифр – проверяем
+            elif cleaned.startswith('+7') and len(cleaned) == 12 and cleaned[1:].isdigit():
+                pass  # уже корректный
+            else:
+                raise ValidationError('Введите номер в формате +7XXXXXXXXXX (10 цифр) или 8XXXXXXXXXX')
+
+            # Меняем значение поля для сохранения
+            self.cleaned_data['phone'] = cleaned
+        return cleaned
 
     # Валидация даты: не должна быть в прошлом
     def clean_event_date(self):
