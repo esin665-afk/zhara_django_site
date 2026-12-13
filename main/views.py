@@ -6,6 +6,8 @@ from django.urls import reverse_lazy
 from django.utils import timezone  # <-- ПРАВИЛЬНЫЙ ИМПОРТ
 from .models import BotOrder, Song, Event
 from .forms import BookingForm
+from django.core.mail import send_mail
+
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
@@ -35,23 +37,41 @@ class BookingCreateView(CreateView):
         name = form.cleaned_data['name']
         phone = form.cleaned_data['phone']
         event_date = form.cleaned_data['event_date']
+        email = form.cleaned_data.get('email')  # <-- Берем email из формы
 
-        text = (
-            f"🔥 Новая заявка с сайта!\n\n"
-            f"👤 Имя: {name}\n"
-            f"📞 Телефон: {phone}\n"
-            f"📅 Дата: {event_date}"
-        )
+        # 1. Отправляем в Telegram
+        text = f"🔥 Новая заявка!\n👤 {name}\n📞 {phone}\n📅 {event_date}\n📧 {email}"
+
+        # Проверяем, нужно ли использовать прокси (только на сервере)
+        proxies = None
+        if os.environ.get('USE_PROXY') == 'True':
+            proxies = {
+                "http": "socks5h://127.0.0.1:40000",
+                "https": "socks5h://127.0.0.1:40000"
+            }
 
         try:
             requests.post(
                 f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
                 json={"chat_id": TELEGRAM_CHAT_ID, "text": text, "parse_mode": "HTML"},
-                proxies={"http": "socks5h://127.0.0.1:40000", "https": "socks5h://127.0.0.1:40000"},
+                proxies=proxies,  # <-- ТЕПЕРЬ ИСПОЛЬЗУЕТСЯ ПЕРЕМЕННАЯ
                 timeout=10,
             )
         except Exception as e:
             print(f"Ошибка Telegram: {e}")
+
+        # 2. ОТПРАВЛЯЕМ ПИСЬМО КЛИЕНТУ (НОВЫЙ КОД)
+        if email:
+            try:
+                send_mail(
+                    subject='Спасибо за заявку!',
+                    message=f'Здравствуйте, {name}!\n\nМы получили вашу заявку на {event_date}. Менеджер свяжется с вами в ближайшее время.',
+                    from_email=None,  # <-- ВОТ ТАК: передаем None, чтобы взялся адрес из settings.py
+                    recipient_list=[email],
+                    fail_silently=False,
+                )
+            except Exception as e:
+                print(f"Ошибка отправки email: {e}")
 
         return response
 

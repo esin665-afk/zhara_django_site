@@ -51,6 +51,8 @@ class BotOrder(models.Model):
         max_length=20, blank=True, null=True, verbose_name="Телефон"
     )
 
+    email = models.EmailField(verbose_name="Email клиента", blank=True, null=True)
+
     class Meta:
         managed = False
         db_table = "orders"

@@ -24,6 +24,7 @@ class BotOrderAdmin(admin.ModelAdmin):
         "id",
         "display_name",
         "display_phone",
+        'email',
         "event_date",
         "total_price",
         "total_minutes",
@@ -33,7 +34,7 @@ class BotOrderAdmin(admin.ModelAdmin):
     list_display_links = ("id", "display_name")
     list_select_related = ("user",)
     list_filter = ("status", "created_at")
-    search_fields = ("name", "phone", "user__first_name", "user__phone")
+    search_fields = ("name", "phone", "email", "user__first_name", "user__phone")
     date_hierarchy = "created_at"
     list_per_page = 50
     list_editable = ("status",)

@@ -127,9 +127,18 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
+    'default': {
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': 'smtp.yandex.ru',
+            'port': 465,
+            'use_ssl': True,
+            'username': os.environ.get('EMAIL_HOST_USER', 'Vasiliiesin@yandex.ru'),
+            'password': os.environ.get('EMAIL_HOST_PASSWORD'),
+        },
     },
 }
+
+DEFAULT_FROM_EMAIL = os.environ.get('EMAIL_HOST_USER', 'Vasiliiesin@yandex.ru')
 
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
