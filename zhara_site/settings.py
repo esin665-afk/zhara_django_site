@@ -131,10 +131,12 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
         'OPTIONS': {
             'host': 'smtp.yandex.ru',
-            'port': 465,
-            'use_ssl': True,
+            'port': 587,             # <-- ИЗМЕНИЛИ ПОРТ
+            'use_tls': True,         # <-- ВКЛЮЧИЛИ TLS (вместо SSL)
+            'use_ssl': False,        # <-- ВЫКЛЮЧИЛИ SSL
             'username': os.environ.get('EMAIL_HOST_USER', 'Vasiliiesin@yandex.ru'),
             'password': os.environ.get('EMAIL_HOST_PASSWORD'),
+            'timeout': 10,           # <-- ДОБАВИЛИ ТАЙМАУТ (10 секунд), чтобы сервер не висел вечно
         },
     },
 }

@@ -66,11 +66,13 @@ class BookingCreateView(CreateView):
                 send_mail(
                     subject='Спасибо за заявку!',
                     message=f'Здравствуйте, {name}!\n\nМы получили вашу заявку на {event_date}. Менеджер свяжется с вами в ближайшее время.',
-                    from_email=None,  # <-- ВОТ ТАК: передаем None, чтобы взялся адрес из settings.py
+                    from_email=None,
                     recipient_list=[email],
                     fail_silently=False,
                 )
+                print("Письмо успешно отправлено!")
             except Exception as e:
+                # Если почта недоступна, мы просто пишем ошибку, но не роняем сайт
                 print(f"Ошибка отправки email: {e}")
 
         return response
