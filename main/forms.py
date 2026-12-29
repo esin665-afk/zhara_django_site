@@ -13,7 +13,11 @@ class BookingForm(forms.ModelForm):
             'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Иван Иванов'}),
             'phone': forms.TextInput(attrs={
     'class': 'form-control',
-    'placeholder': '8 (999) 000-00-00'
+    'placeholder': '+7 (999) 000-00-00',
+    'type': 'tel',
+    'inputmode': 'tel',
+    'maxlength': '18',
+    'autocomplete': 'tel',
 }),
             'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'example@mail.ru'}),
             'event_date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
