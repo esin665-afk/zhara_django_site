@@ -23,28 +23,46 @@ class BookingForm(forms.ModelForm):
     def clean_phone(self):
         phone = self.cleaned_data.get('phone')
 
-        # Если поле пустое — возвращаем как есть, форму не роняем
         if not phone:
             return phone
 
-        # Убираем пробелы, дефисы, скобки
         cleaned = re.sub(r'[\s\-\(\)]', '', phone)
 
-        # Если номер начинается с 8 — заменяем на +7
-        if cleaned.startswith('8') and len(cleaned) == 11 and cleaned[1:].isdigit():
-            cleaned = '+7' + cleaned[1:]
-        # Если это просто 10 цифр — добавляем +7
-        elif len(cleaned) == 10 and cleaned.isdigit():
-            cleaned = '+7' + cleaned
-        # Если уже +7 и 11 цифр — оставляем
-        elif cleaned.startswith('+7') and len(cleaned) == 12 and cleaned[1:].isdigit():
-            pass
-        else:
+        # Начинается с 8 — должно быть ровно 11 цифр
+        if cleaned.startswith('8'):
+            if len(cleaned) == 11 and cleaned.isdigit():
+                return '+7' + cleaned[1:]
             raise ValidationError(
                 'Введите номер в формате +7XXXXXXXXXX (10 цифр) или 8XXXXXXXXXX'
             )
 
-        return cleaned
+        # Уже с +7 — 10 цифр после +7
+        if cleaned.startswith('+7'):
+            if len(cleaned) == 12 and cleaned[2:].isdigit():
+                return cleaned
+            raise ValidationError(
+                'Введите номер в формате +7XXXXXXXXXX (10 цифр) или 8XXXXXXXXXX'
+            )
+
+        # Начинается с 7 без плюса — 11 цифр
+        if cleaned.startswith('7'):
+            if len(cleaned) == 11 and cleaned.isdigit():
+                return '+' + cleaned
+            raise ValidationError(
+                'Введите номер в формате +7XXXXXXXXXX (10 цифр) или 8XXXXXXXXXX'
+            )
+
+        # 10 цифр без кода страны — допускаем только мобильные (начинаются с 9)
+        if len(cleaned) == 10 and cleaned.isdigit():
+            if cleaned.startswith('9'):
+                return '+7' + cleaned
+            raise ValidationError(
+                'Введите номер в формате +7XXXXXXXXXX (10 цифр) или 8XXXXXXXXXX'
+            )
+
+        raise ValidationError(
+            'Введите номер в формате +7XXXXXXXXXX (10 цифр) или 8XXXXXXXXXX'
+        )
 
     # Валидация даты: не должна быть в прошлом
     def clean_event_date(self):
