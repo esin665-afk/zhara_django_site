@@ -9,9 +9,9 @@ from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.generic import ListView, DetailView, CreateView
 
-from .models import BotOrder, Song, Event, ContactMessage
+from .models import BotOrder, ContactMessage, Event
+from repertoire.models import Song
 from .forms import BookingForm, ContactForm
-from django.views.generic.edit import CreateView
 
 
 
